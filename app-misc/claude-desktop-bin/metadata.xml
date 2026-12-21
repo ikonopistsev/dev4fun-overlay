@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>ikonopistsev@dev4.fun</email>
+	</maintainer>
+	<use>
+		<flag name="cowork">Dependencies for Cowork VM (QEMU/KVM, UEFI, bubblewrap)</flag>
+	</use>
+</pkgmetadata>
