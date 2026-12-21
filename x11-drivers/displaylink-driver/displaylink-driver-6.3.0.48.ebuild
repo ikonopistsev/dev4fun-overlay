@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit systemd udev
+inherit systemd udev clamav-scan
 
 DESCRIPTION="DisplayLink USB Graphics Software (DL-3x00/4x00/5x00/6x00 docks and adapters)"
 HOMEPAGE="https://www.synaptics.com/products/displaylink-graphics"
@@ -13,7 +13,7 @@ S="${WORKDIR}"
 LICENSE="DisplayLink-EULA"
 SLOT="0"
 KEYWORDS="~amd64"
-IUSE="+systemd"
+IUSE+=" +systemd"
 
 # Proprietary, EULA-gated manual download; prebuilt binary -> do not strip/mirror.
 RESTRICT="fetch bindist mirror strip"
@@ -25,7 +25,7 @@ RDEPEND="
 	!systemd? ( sys-auth/elogind )
 "
 DEPEND="${RDEPEND}"
-BDEPEND="app-arch/unzip"
+BDEPEND+=" app-arch/unzip"
 
 QA_PREBUILT="opt/displaylink/.*"
 
@@ -40,6 +40,8 @@ pkg_nofetch() {
 src_unpack() {
 	# default unzips ${P}.zip, leaving displaylink-driver-*.run in ${WORKDIR}
 	default
+	# the vendor script is run below, so scan it first
+	clamav-scan_scan "${WORKDIR}"
 	# makeself self-extractor; --nox11 prevents it from spawning a terminal in the sandbox
 	sh "${WORKDIR}"/displaylink-driver-*.run \
 		--nox11 --noexec --keep --target "${WORKDIR}/extracted" \

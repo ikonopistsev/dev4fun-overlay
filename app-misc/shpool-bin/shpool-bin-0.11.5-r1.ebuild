@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit systemd
+inherit systemd clamav-scan
 
 DESCRIPTION="Lightweight persistent shell sessions (tmux without the terminal emulation)"
 HOMEPAGE="https://github.com/shell-pool/shpool"
